@@ -1,0 +1,99 @@
+
+
+<!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Deli Game Solver</title>
+
+<style>
+
+body{font-family:Arial;background:#172033;color:white;padding:20px;text-align:center}
+
+main{max-width:480px;margin:auto;background:#25334b;padding:20px;border-radius:18px}
+
+button{background:#20bd83;color:white;border:0;border-radius:10px;padding:13px;margin:8px;font-size:16px}
+
+img{max-width:100%;margin-top:15px;border-radius:12px}
+
+#result{line-height:2}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<h2>🎮 Deli Game Solver</h2>
+
+<p>دستیار حل Gardenscapes</p>
+
+<input id="photo" type="file" accept="image/*">
+
+<div id="preview"></div>
+
+<button onclick="analyze()">تحلیل تصویر</button>
+
+<div id="result">منتظر تصویر بازی هستیم...</div>
+
+</main>
+
+<script>
+
+let imageData=null;
+
+document.getElementById('photo').onchange=e=>{
+
+ const file=e.target.files[0];
+
+ if(!file)return;
+
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+
+ imageData=reader.result;
+
+ document.getElementById('preview').innerHTML=
+
+ '<img src="'+imageData+'">';
+
+ document.getElementById('result').innerText=
+
+ 'تصویر دریافت شد. آماده تحلیل هستیم.';
+
+ };
+
+ reader.readAsDataURL(file);
+
+};
+
+function analyze(){
+
+ if(!imageData){
+
+ document.getElementById('result').innerText='اول عکس بازی را انتخاب کن.';
+
+ return;
+
+ }
+
+ document.getElementById('result').innerText=
+
+ 'تصویر دریافت شد؛ موتور تشخیص مهره‌ها هنوز باید به ابزار اضافه شود.';
+
+}
+
+</script>
+
+</body>
+
+</html>
